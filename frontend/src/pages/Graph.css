@@ -1,53 +1,192 @@
-.graph-layout {
+/* ================================
+   GRAPH INTELLIGENCE PAGE
+================================ */
+
+.graph-page {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Stats Bar */
+.graph-stats-bar {
   display: flex;
-  height: 100vh;
-  background: #020617;
-  color: white;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-.graph-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.graph-container {
-  padding: 24px;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-/* HEADER */
-
-.graph-header h1 {
-  font-size: 26px;
-  font-weight: 600;
-}
-
-.graph-header p {
-  margin-top: 6px;
-  color: #94a3b8;
-}
-
-/* GRAPH AREA */
-
-.graph-panel {
-  margin-top: 20px;
-  flex: 1;
-  background: #020617;
-  border-radius: 12px;
-  border: 1px solid #1e293b;
-  overflow: hidden;
-}
-
-/* LOADING */
-
-.graph-loading {
-  height: 100%;
+.graph-stat-chip {
   display: flex;
   align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+}
+
+.graph-stat-chip-accent {
+  background: var(--color-accent-muted);
+  border-color: rgba(14, 165, 233, 0.2);
+  color: var(--color-accent);
+}
+
+.graph-stat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.graph-stat-label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.graph-stat-chip-accent .graph-stat-label {
+  color: var(--color-accent);
+}
+
+.graph-stat-value {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.graph-stat-chip-accent .graph-stat-value {
+  color: var(--color-accent);
+}
+
+/* Graph Panel */
+.graph-panel {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.graph-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.graph-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.graph-panel-title svg {
+  color: var(--color-accent);
+}
+
+.graph-panel-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.graph-panel-separator {
+  color: var(--color-border-hover);
+}
+
+.graph-panel-body {
+  position: relative;
+}
+
+/* Graph loading */
+.graph-view-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  color: #94a3b8;
-  font-size: 18px;
+  padding: 80px 20px;
+  gap: 16px;
+}
+
+/* Legend Panel */
+.graph-legend-panel {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+
+.graph-legend-panel h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.graph-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.graph-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.graph-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.graph-legend-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.graph-legend-type {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.graph-legend-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .graph-page {
+    padding: 20px;
+  }
+
+  .graph-stats-bar {
+    gap: 6px;
+  }
+
+  .graph-stat-chip {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+
+  .graph-legend-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

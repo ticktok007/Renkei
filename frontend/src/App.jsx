@@ -1,63 +1,58 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
-import "./App.css"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // Pages
-import Login from "./pages/Login"
+import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard"
-import Students from "./pages/Students"
-import Mentors from "./pages/Mentors"
-import Startups from "./pages/Startups"
-import Graph from "./pages/Graph"
-import Recommendations from "./pages/Recommendations"
+import Dashboard from "./pages/Dashboard";
+import Students from "./pages/Students";
+import Mentors from "./pages/Mentors";
+import Startups from "./pages/Startups";
+import Graph from "./pages/Graph";
+import Recommendations from "./pages/Recommendations";
 
-// Layout components (we'll create later)
-import Navbar from "./components/common/Navbar"
-import Sidebar from "./components/common/Sidebar"
+// Layout components
+import Navbar from "./components/common/Navbar";
+import Sidebar from "./components/common/Sidebar";
 
-// Simple layout wrapper
+import useAuth from "./hooks/useAuth";
+
+// Layout wrapper for authenticated pages
 function Layout({ children }) {
   return (
     <div className="app-container">
-
       <Sidebar />
-
       <div className="main-section">
-
         <Navbar />
-
-        <div className="content">
-          {children}
-        </div>
-
+        <main className="content">{children}</main>
       </div>
-
     </div>
-  )
+  );
 }
 
-// Protected route
+// Protected route wrapper
 function ProtectedRoute({ children }) {
-  const token = localStorage.getItem("token")
+  const { isAuthenticated, loading } = useAuth();
 
-  if (!token) {
-    return <Navigate to="/" replace />
+  if (loading) {
+    return null;
   }
 
-  return children
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
 }
 
 function App() {
   return (
     <BrowserRouter>
-
       <Routes>
-
-        {/* Public route */}
-        <Route path="/" element={<Login />} />
+        {/* Public routes */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
         {/* Protected routes */}
-
         <Route
           path="/dashboard"
           element={
@@ -68,7 +63,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/students"
           element={
@@ -79,7 +73,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/mentors"
           element={
@@ -90,7 +83,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/startups"
           element={
@@ -101,7 +93,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/graph"
           element={
@@ -112,7 +103,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/recommendations"
           element={
@@ -124,21 +114,12 @@ function App() {
           }
         />
 
-      </Routes>
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+        {/* Default redirect */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

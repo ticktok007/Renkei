@@ -1,0 +1,29 @@
+/* ================================
+   CARD COMPONENT
+================================ */
+
+.rk-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition-base);
+}
+
+.rk-card-no-pad {
+  padding: 0;
+}
+
+.rk-card-interactive {
+  cursor: pointer;
+}
+
+.rk-card-interactive:hover {
+  border-color: var(--color-border-active);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.rk-card:hover {
+  border-color: var(--color-border-hover);
+}

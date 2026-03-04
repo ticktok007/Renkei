@@ -1,82 +1,89 @@
-// frontend/src/components/common/Navbar.jsx
-
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Search, Bell, LogOut } from "lucide-react";
+import useAuth from "../../hooks/useAuth";
+import { generateAvatar } from "../../utils/helpers";
+import "./Navbar.css";
 
-const Navbar = ({ user, onLogout }) => {
+const pageTitles = {
+  "/dashboard": "Dashboard",
+  "/graph": "Graph Intelligence",
+  "/students": "Students",
+  "/mentors": "Mentors",
+  "/startups": "Startups",
+  "/recommendations": "AI Recommendations",
+};
+
+const Navbar = () => {
+  const location = useLocation();
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const currentTitle = pageTitles[location.pathname] || "Renkei";
 
   const handleLogout = () => {
-    if (onLogout) onLogout();
+    logout();
     navigate("/login");
   };
 
   return (
-    <nav className="w-full bg-white shadow-md px-6 py-4 flex justify-between items-center">
-      
-      {/* ================= LOGO ================= */}
-      <Link
-        to="/dashboard"
-        className="text-xl font-bold text-indigo-600"
-      >
-        Renkei
-      </Link>
-
-      {/* ================= NAV LINKS ================= */}
-      <div className="flex items-center gap-6">
-
-        <Link
-          to="/dashboard"
-          className="text-gray-700 hover:text-indigo-600 transition"
-        >
-          Dashboard
-        </Link>
-
-        <Link
-          to="/graph"
-          className="text-gray-700 hover:text-indigo-600 transition"
-        >
-          Graph
-        </Link>
-
-        <Link
-          to="/students"
-          className="text-gray-700 hover:text-indigo-600 transition"
-        >
-          Students
-        </Link>
-
-        <Link
-          to="/startups"
-          className="text-gray-700 hover:text-indigo-600 transition"
-        >
-          Startups
-        </Link>
-
-        <Link
-          to="/mentors"
-          className="text-gray-700 hover:text-indigo-600 transition"
-        >
-          Mentors
-        </Link>
-
-        {/* ================= USER ================= */}
-        {user && (
-          <div className="flex items-center gap-4 ml-4">
-            <span className="text-sm text-gray-600">
-              {user.full_name}
-            </span>
-
-            <button
-              onClick={handleLogout}
-              className="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition"
-            >
-              Logout
-            </button>
-          </div>
-        )}
+    <header className="navbar" role="banner">
+      <div className="navbar-left">
+        <h1 className="navbar-title">{currentTitle}</h1>
       </div>
-    </nav>
+
+      <div className="navbar-right">
+        {/* Search */}
+        <div className="navbar-search">
+          <Search size={16} className="navbar-search-icon" />
+          <input
+            type="text"
+            placeholder="Search network..."
+            className="navbar-search-input"
+            aria-label="Search network"
+          />
+        </div>
+
+        {/* Notifications */}
+        <button
+          className="navbar-icon-btn"
+          aria-label="Notifications"
+          title="Notifications"
+        >
+          <Bell size={18} />
+          <span className="navbar-notification-dot" />
+        </button>
+
+        {/* User */}
+        <div className="navbar-user">
+          <img
+            src={generateAvatar(user?.full_name || "User")}
+            alt="User avatar"
+            className="navbar-avatar"
+            crossOrigin="anonymous"
+          />
+          <div className="navbar-user-info">
+            <span className="navbar-user-name">
+              {user?.full_name || "Innovator"}
+            </span>
+            <span className="navbar-user-role">
+              {user?.role || "Member"}
+            </span>
+          </div>
+        </div>
+
+        {/* Logout */}
+        <button
+          className="navbar-logout-btn"
+          onClick={handleLogout}
+          title="Sign out"
+          aria-label="Sign out"
+        >
+          <LogOut size={16} />
+          <span>Sign out</span>
+        </button>
+      </div>
+    </header>
   );
 };
 

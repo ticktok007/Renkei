@@ -1,103 +1,100 @@
-// frontend/src/components/common/Sidebar.jsx
-
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Network,
+  GraduationCap,
+  Users,
+  Rocket,
+  Sparkles,
+  ChevronRight,
+} from "lucide-react";
+import "./Sidebar.css";
+
+const navItems = [
+  {
+    to: "/dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    to: "/graph",
+    label: "Graph Intelligence",
+    icon: Network,
+  },
+  {
+    to: "/students",
+    label: "Students",
+    icon: GraduationCap,
+  },
+  {
+    to: "/mentors",
+    label: "Mentors",
+    icon: Users,
+  },
+  {
+    to: "/startups",
+    label: "Startups",
+    icon: Rocket,
+  },
+  {
+    to: "/recommendations",
+    label: "AI Recommendations",
+    icon: Sparkles,
+  },
+];
 
 const Sidebar = () => {
-
-  const linkClass =
-    "block px-4 py-2 rounded-lg transition text-sm font-medium";
-
-  const activeClass =
-    "bg-indigo-600 text-white";
-
-  const inactiveClass =
-    "text-gray-700 hover:bg-gray-100";
+  const location = useLocation();
 
   return (
-    <aside className="w-64 h-screen bg-white border-r shadow-sm p-5">
-
-      {/* ========= LOGO ========= */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-indigo-600">
-          Renkei
-        </h1>
-        <p className="text-xs text-gray-500">
-          Innovation Intelligence
-        </p>
+    <aside className="sidebar" role="navigation" aria-label="Main navigation">
+      {/* Logo */}
+      <div className="sidebar-header">
+        <div className="sidebar-logo">
+          <div className="sidebar-logo-mark">R</div>
+          <div className="sidebar-logo-text">
+            <span className="sidebar-logo-name">Renkei</span>
+            <span className="sidebar-logo-sub">Innovation Intelligence</span>
+          </div>
+        </div>
       </div>
 
-      {/* ========= NAVIGATION ========= */}
-      <nav className="flex flex-col gap-3">
+      {/* Navigation */}
+      <nav className="sidebar-nav">
+        <div className="sidebar-nav-label">Navigation</div>
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = location.pathname === item.to;
 
-        <NavLink
-          to="/dashboard"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Dashboard
-        </NavLink>
-
-        <NavLink
-          to="/graph"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Graph Intelligence
-        </NavLink>
-
-        <NavLink
-          to="/students"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Students
-        </NavLink>
-
-        <NavLink
-          to="/mentors"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Mentors
-        </NavLink>
-
-        <NavLink
-          to="/startups"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Startups
-        </NavLink>
-
-        <NavLink
-          to="/recommendations"
-          className={({ isActive }) =>
-            `${linkClass} ${
-              isActive ? activeClass : inactiveClass
-            }`
-          }
-        >
-          Recommendations
-        </NavLink>
-
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={`sidebar-link ${isActive ? "sidebar-link-active" : ""}`}
+            >
+              <div className="sidebar-link-icon">
+                <Icon size={18} />
+              </div>
+              <span className="sidebar-link-label">{item.label}</span>
+              {isActive && (
+                <ChevronRight size={14} className="sidebar-link-arrow" />
+              )}
+            </NavLink>
+          );
+        })}
       </nav>
 
+      {/* Footer */}
+      <div className="sidebar-footer">
+        <div className="sidebar-footer-card">
+          <div className="sidebar-footer-dot" />
+          <div className="sidebar-footer-info">
+            <span className="sidebar-footer-status">System Online</span>
+            <span className="sidebar-footer-version">v1.0.0</span>
+          </div>
+        </div>
+      </div>
     </aside>
   );
 };
